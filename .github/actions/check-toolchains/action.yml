@@ -1,0 +1,39 @@
+name: Check Rust and TypeScript
+description: Run the repository's Rust and npm checks on the current runner
+runs:
+  using: composite
+  steps:
+    - uses: dtolnay/rust-toolchain@766a42937d994bd78bb4591385445c188ccb3f09 # 1.97.1
+      with:
+        components: rustfmt, clippy
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      with:
+        cache-targets: false
+        cache-bin: false
+    - run: cargo fmt --all -- --check
+      shell: bash
+    - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      shell: bash
+    - run: cargo test --workspace --all-features --locked
+      shell: bash
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      with:
+        node-version: 24.23.0
+        cache: npm
+        cache-dependency-path: package-lock.json
+    - run: python .github/scripts/check_npm_lock.py
+      shell: bash
+    - run: npm ci
+      shell: bash
+    - run: npm audit
+      shell: bash
+    - run: npm audit signatures
+      shell: bash
+    - name: Check TypeScript
+      shell: bash
+      run: |
+        if [ -d frontend ]; then
+          npx --no-install tsc --project tsconfig.json
+        else
+          npx --no-install tsc --version
+        fi
