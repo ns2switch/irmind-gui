@@ -1,0 +1,8 @@
+{
+  "name": "irmind-gui-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
