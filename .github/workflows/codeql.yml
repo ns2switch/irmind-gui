@@ -20,6 +20,5 @@ jobs:
       - uses: github/codeql-action/init@bf58c2ac1f8060aa73f1225f461c80391348076a # v4
         with:
           languages: rust
-          build-mode: manual
-      - run: cargo build --workspace --locked
+          build-mode: none
       - uses: github/codeql-action/analyze@bf58c2ac1f8060aa73f1225f461c80391348076a # v4
